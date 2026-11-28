@@ -27,12 +27,12 @@ app.use(bodyParser());
 app.keys = [process.env.SESSION_SECRET || 'dailyapi-secret-key'];
 const sessionConfig = {
     key: 'dailyapi:sess',
-    maxAge: 86400000, // 1天
+    maxAge: 604800000, // 7天
     autoCommit: true,
     overwrite: true,
     httpOnly: true,
     signed: true,
-    rolling: false,
+    rolling: true, // 每次访问自动重置有效期，活跃用户不会过期
     renew: false,
 };
 app.use(sessionMiddleware(sessionConfig, app));
